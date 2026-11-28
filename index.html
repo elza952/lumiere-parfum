@@ -27,10 +27,55 @@
     </header>
 
     <main>
-      <section class="hero" aria-label="Featured fragrances">
-        <div class="container">
-          <h1>Lumière Parfum</h1>
-          <p>Timeless fragrances, crafted with light.</p>
+      <section class="hero slider" aria-roledescription="carousel" aria-label="Featured fragrances">
+        <div class="slider__track">
+          <article class="slide slide--active" aria-roledescription="slide" aria-label="1 of 3">
+            <img
+              src="images/hero-1.jpg"
+              alt="Gold perfume bottle on an ivory marble surface in soft morning light"
+              class="slide__image"
+              width="1600"
+              height="900"
+            />
+            <div class="slide__caption">
+              <p class="slide__eyebrow">New Season</p>
+              <h1 class="slide__title">Lumière Parfum</h1>
+              <p class="slide__text">Timeless fragrances, crafted with light.</p>
+              <a href="collection.html" class="btn">Shop the Collection</a>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide" aria-label="2 of 3">
+            <img
+              src="images/hero-2.jpg"
+              alt="Dark amber perfume bottle surrounded by vanilla pods and smoke"
+              class="slide__image"
+              width="1600"
+              height="900"
+            />
+            <div class="slide__caption">
+              <p class="slide__eyebrow">Oriental</p>
+              <h2 class="slide__title">Nuit de Velours</h2>
+              <p class="slide__text">A warm blend of amber, vanilla and smoked oud.</p>
+              <a href="collection.html" class="btn-outline">Discover the Scent</a>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide" aria-label="3 of 3">
+            <img
+              src="images/hero-3.jpg"
+              alt="Clear perfume bottle among white jasmine flowers"
+              class="slide__image"
+              width="1600"
+              height="900"
+            />
+            <div class="slide__caption">
+              <p class="slide__eyebrow">Floral</p>
+              <h2 class="slide__title">Jardin d'Ivoire</h2>
+              <p class="slide__text">Fresh jasmine, neroli and white musk in full bloom.</p>
+              <a href="about.html" class="btn-outline">Our Story</a>
+            </div>
+          </article>
         </div>
       </section>
 
