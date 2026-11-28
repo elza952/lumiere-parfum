@@ -27,54 +27,67 @@
     <main>
       <section class="auth" aria-labelledby="login-title">
         <div class="container auth__inner">
-          <article class="auth__card">
-            <h1 id="login-title" class="auth__title">Welcome Back</h1>
-            <p class="auth__subtitle">Log in to explore your favourite fragrances.</p>
+          <div class="auth__panel">
+            <aside class="auth__visual">
+              <img
+                src="images/auth-perfume.jpg"
+                alt="Elegant perfume bottle with golden cap beside fresh rose petals"
+                class="auth__image"
+                width="800"
+                height="1000"
+              />
+              <p class="auth__quote">Every scent tells a story. Begin yours.</p>
+            </aside>
 
-            <form class="form" id="login-form" action="#" method="post">
-              <div class="form__group">
-                <label for="login-email" class="form__label">Email</label>
-                <input
-                  type="email"
-                  id="login-email"
-                  name="email"
-                  class="form__input"
-                  placeholder="you@example.com"
-                  autocomplete="email"
-                  required
-                />
-                <span class="form__error" id="login-email-error"></span>
-              </div>
+            <article class="auth__card">
+              <h1 id="login-title" class="auth__title">Welcome Back</h1>
+              <p class="auth__subtitle">Log in to explore your favourite fragrances.</p>
 
-              <div class="form__group">
-                <label for="login-password" class="form__label">Password</label>
-                <input
-                  type="password"
-                  id="login-password"
-                  name="password"
-                  class="form__input"
-                  placeholder="Enter your password"
-                  autocomplete="current-password"
-                  required
-                />
-                <span class="form__error" id="login-password-error"></span>
-              </div>
+              <form class="form" id="login-form" action="#" method="post">
+                <div class="form__group">
+                  <label for="login-email" class="form__label">Email</label>
+                  <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    class="form__input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form__error" id="login-email-error"></span>
+                </div>
 
-              <div class="form__options">
-                <label class="form__check">
-                  <input type="checkbox" name="remember" class="form__checkbox" />
-                  Remember me
-                </label>
-                <a href="about.html#contact" class="auth__link">Forgot password?</a>
-              </div>
+                <div class="form__group">
+                  <label for="login-password" class="form__label">Password</label>
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    class="form__input"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <span class="form__error" id="login-password-error"></span>
+                </div>
 
-              <button type="submit" class="btn btn--full">Log In</button>
-            </form>
+                <div class="form__options">
+                  <label class="form__check">
+                    <input type="checkbox" name="remember" class="form__checkbox" />
+                    Remember me
+                  </label>
+                  <a href="about.html#contact" class="auth__link">Forgot password?</a>
+                </div>
 
-            <p class="auth__switch">
-              New to Lumière? <a href="register.html" class="auth__link">Create an account</a>
-            </p>
-          </article>
+                <button type="submit" class="btn btn--full">Log In</button>
+              </form>
+
+              <p class="auth__switch">
+                New to Lumière? <a href="register.html" class="auth__link">Create an account</a>
+              </p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
