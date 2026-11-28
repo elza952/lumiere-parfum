@@ -1,0 +1,62 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+
+.slide {
+  position: relative;
+  height: 80vh;
+  min-height: 480px;
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.75) 0%, rgba(17, 17, 17, 0.2) 70%);
+}
+
+.slide__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide__caption {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 0 max(var(--space-md), calc((100% - var(--container-width)) / 2 + var(--space-md)));
+}
+
+.slide__eyebrow {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.slide__title {
+  max-width: 14ch;
+  font-size: 4rem;
+  font-weight: 500;
+  color: var(--color-ivory);
+}
+
+.slide__text {
+  max-width: 40ch;
+  margin-bottom: var(--space-sm);
+  font-size: var(--fs-md);
+  font-weight: 300;
+  color: var(--color-ivory);
+}
