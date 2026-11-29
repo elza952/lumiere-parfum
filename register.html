@@ -133,6 +133,47 @@
                   />
                   <span class="form__error" id="register-confirm-error"></span>
                 </div>
+
+                <fieldset class="form__group form__fieldset">
+                  <legend class="form__label">Gender</legend>
+                  <div class="form__options-list">
+                    <label class="form__check">
+                      <input type="radio" name="gender" value="female" class="form__radio" required />
+                      Female
+                    </label>
+                    <label class="form__check">
+                      <input type="radio" name="gender" value="male" class="form__radio" />
+                      Male
+                    </label>
+                    <label class="form__check">
+                      <input type="radio" name="gender" value="unspecified" class="form__radio" />
+                      Prefer not to say
+                    </label>
+                  </div>
+                  <span class="form__error" id="register-gender-error"></span>
+                </fieldset>
+
+                <div class="form__group">
+                  <label for="register-family" class="form__label">Favourite scent family</label>
+                  <select id="register-family" name="scent_family" class="form__select" required>
+                    <option value="" disabled selected>Choose a family</option>
+                    <option value="floral">Floral</option>
+                    <option value="woody">Woody</option>
+                    <option value="oriental">Oriental</option>
+                    <option value="fresh">Fresh</option>
+                  </select>
+                  <span class="form__error" id="register-family-error"></span>
+                </div>
+
+                <div class="form__group">
+                  <label class="form__check">
+                    <input type="checkbox" id="register-terms" name="terms" class="form__checkbox" required />
+                    I agree to the Terms of Service and Privacy Policy
+                  </label>
+                  <span class="form__error" id="register-terms-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn--full">Create Account</button>
               </form>
 
               <p class="auth__switch">
