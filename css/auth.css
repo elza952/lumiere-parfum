@@ -105,3 +105,36 @@
   accent-color: var(--color-gold);
   cursor: pointer;
 }
+
+.form--compact {
+  gap: var(--space-sm);
+}
+
+.form--compact .form__group {
+  gap: 0.35rem;
+}
+
+.form__fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form__fieldset .form__label {
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+
+.form__options-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  font-size: var(--fs-sm);
+}
+
+.form__group > .form__check {
+  align-items: flex-start;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
