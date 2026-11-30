@@ -99,11 +99,79 @@
   cursor: pointer;
 }
 
-.form__checkbox {
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--color-gold);
+.form__checkbox,
+.form__radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray);
   cursor: pointer;
+  appearance: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.form__checkbox {
+  border-radius: 3px;
+}
+
+.form__radio {
+  border-radius: 50%;
+}
+
+.form__checkbox::before,
+.form__radio::before {
+  content: "";
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+
+.form__checkbox::before {
+  width: 0.65rem;
+  height: 0.65rem;
+  background-color: var(--color-ink);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.form__radio::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+}
+
+.form__checkbox:checked {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.form__radio:checked {
+  border-color: var(--color-gold);
+}
+
+.form__checkbox:checked::before,
+.form__radio:checked::before {
+  transform: scale(1);
+}
+
+.form__checkbox:hover,
+.form__radio:hover {
+  border-color: var(--color-gold);
+}
+
+.form__checkbox:focus-visible,
+.form__radio:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.form__group > .form__check .form__checkbox {
+  margin-top: 0.1rem;
 }
 
 .form--compact {
