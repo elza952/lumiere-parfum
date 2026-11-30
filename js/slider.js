@@ -3,6 +3,7 @@ const initSlider = (slider) => {
   const slides = slider.querySelectorAll(".slide");
   const prevButton = slider.querySelector(".slider__arrow--prev");
   const nextButton = slider.querySelector(".slider__arrow--next");
+  const dots = slider.querySelectorAll(".slider__dot");
   let currentIndex = 0;
 
   const goToSlide = (index) => {
@@ -15,10 +16,24 @@ const initSlider = (slider) => {
       slide.setAttribute("aria-hidden", String(!isActive));
       slide.inert = !isActive;
     });
+
+    dots.forEach((dot, i) => {
+      const isActive = i === currentIndex;
+      dot.classList.toggle("slider__dot--active", isActive);
+      if (isActive) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
   };
 
   prevButton.addEventListener("click", () => goToSlide(currentIndex - 1));
   nextButton.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => goToSlide(i));
+  });
 
   goToSlide(0);
 };
