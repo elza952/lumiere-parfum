@@ -4,7 +4,10 @@ const initSlider = (slider) => {
   const prevButton = slider.querySelector(".slider__arrow--prev");
   const nextButton = slider.querySelector(".slider__arrow--next");
   const dots = slider.querySelectorAll(".slider__dot");
+  const autoplayDelay = 5000;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let currentIndex = 0;
+  let autoplayId = null;
 
   const goToSlide = (index) => {
     currentIndex = (index + slides.length) % slides.length;
@@ -28,6 +31,21 @@ const initSlider = (slider) => {
     });
   };
 
+  const stopAutoplay = () => {
+    clearInterval(autoplayId);
+    autoplayId = null;
+  };
+
+  const startAutoplay = () => {
+    stopAutoplay();
+
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    autoplayId = setInterval(() => goToSlide(currentIndex + 1), autoplayDelay);
+  };
+
   prevButton.addEventListener("click", () => goToSlide(currentIndex - 1));
   nextButton.addEventListener("click", () => goToSlide(currentIndex + 1));
 
@@ -35,7 +53,13 @@ const initSlider = (slider) => {
     dot.addEventListener("click", () => goToSlide(i));
   });
 
+  slider.addEventListener("mouseenter", stopAutoplay);
+  slider.addEventListener("mouseleave", startAutoplay);
+  slider.addEventListener("focusin", stopAutoplay);
+  slider.addEventListener("focusout", startAutoplay);
+
   goToSlide(0);
+  startAutoplay();
 };
 
 const slider = document.querySelector(".slider");
