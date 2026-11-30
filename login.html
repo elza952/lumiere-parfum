@@ -7,6 +7,7 @@
     <title>Lumière Parfum | Login</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/auth.css" />
+    <script src="js/auth.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -60,15 +61,26 @@
 
                 <div class="form__group">
                   <label for="login-password" class="form__label">Password</label>
-                  <input
-                    type="password"
-                    id="login-password"
-                    name="password"
-                    class="form__input"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                  />
+                  <div class="password-field">
+                    <input
+                      type="password"
+                      id="login-password"
+                      name="password"
+                      class="form__input"
+                      placeholder="Enter your password"
+                      autocomplete="current-password"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      aria-controls="login-password"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
                   <span class="form__error" id="login-password-error"></span>
                 </div>
 

@@ -7,6 +7,7 @@
     <title>Lumière Parfum | Register</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/auth.css" />
+    <script src="js/auth.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -103,17 +104,28 @@
 
                 <div class="form__group">
                   <label for="register-password" class="form__label">Password</label>
-                  <input
-                    type="password"
-                    id="register-password"
-                    name="password"
-                    class="form__input"
-                    placeholder="Create a password"
-                    autocomplete="new-password"
-                    minlength="8"
-                    aria-describedby="register-password-hint"
-                    required
-                  />
+                  <div class="password-field">
+                    <input
+                      type="password"
+                      id="register-password"
+                      name="password"
+                      class="form__input"
+                      placeholder="Create a password"
+                      autocomplete="new-password"
+                      minlength="8"
+                      aria-describedby="register-password-hint"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      aria-controls="register-password"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
                   <span class="form__hint" id="register-password-hint">
                     At least 8 characters, with an uppercase letter and a number.
                   </span>
@@ -122,15 +134,26 @@
 
                 <div class="form__group">
                   <label for="register-confirm" class="form__label">Confirm password</label>
-                  <input
-                    type="password"
-                    id="register-confirm"
-                    name="confirm_password"
-                    class="form__input"
-                    placeholder="Repeat your password"
-                    autocomplete="new-password"
-                    required
-                  />
+                  <div class="password-field">
+                    <input
+                      type="password"
+                      id="register-confirm"
+                      name="confirm_password"
+                      class="form__input"
+                      placeholder="Repeat your password"
+                      autocomplete="new-password"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      aria-controls="register-confirm"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
                   <span class="form__error" id="register-confirm-error"></span>
                 </div>
 
