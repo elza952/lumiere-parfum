@@ -135,6 +135,26 @@ const validateBirthdate = (value) => {
   return "";
 };
 
+const validatePassword = (value) => {
+  if (!value) {
+    return "Please create a password.";
+  }
+
+  if (value.length < 8) {
+    return "Password must be at least 8 characters.";
+  }
+
+  if (!/[A-Z]/.test(value)) {
+    return "Password must contain at least one uppercase letter.";
+  }
+
+  if (!/\d/.test(value)) {
+    return "Password must contain at least one number.";
+  }
+
+  return "";
+};
+
 const registerForm = document.getElementById("register-form");
 
 if (registerForm) {
@@ -144,6 +164,17 @@ if (registerForm) {
   const registerBirthdate = document.getElementById("register-birthdate");
   const registerFamily = document.getElementById("register-family");
   const genderInput = registerForm.querySelector('input[name="gender"]');
+  const registerPassword = document.getElementById("register-password");
+  const registerConfirm = document.getElementById("register-confirm");
+  const registerTerms = document.getElementById("register-terms");
+
+  const validateConfirm = (value) => {
+    if (!value) {
+      return "Please confirm your password.";
+    }
+
+    return value === registerPassword.value ? "" : "Passwords do not match.";
+  };
 
   handleSubmit(registerForm, () => {
     const results = [
@@ -155,6 +186,11 @@ if (registerForm) {
         registerForm.querySelector('input[name="gender"]:checked') ? "" : "Please select an option.",
       ),
       checkField(registerFamily, (value) => (value ? "" : "Please choose a scent family.")),
+      checkField(registerPassword, validatePassword),
+      checkField(registerConfirm, validateConfirm),
+      checkField(registerTerms, () =>
+        registerTerms.checked ? "" : "You must agree to the terms to continue.",
+      ),
     ];
 
     return results.every(Boolean);
