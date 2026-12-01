@@ -132,6 +132,13 @@ button {
   text-align: center;
 }
 
+.section__intro {
+  max-width: 60ch;
+  margin: 0 auto var(--space-lg);
+  text-align: center;
+  color: var(--color-gray);
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -463,4 +470,20 @@ button {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-plum);
+}
+
+.card,
+.card__image {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.card:hover .card__image {
+  transform: scale(1.04);
 }
