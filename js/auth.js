@@ -83,3 +83,80 @@ if (loginForm) {
     return isEmailValid && isPasswordValid;
   });
 }
+
+const phonePattern = /^\+?[\d\s-]{8,16}$/;
+const minimumAge = 16;
+
+const parseDate = (value) => {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
+
+const getAge = (birthdate) => {
+  const today = new Date();
+  const age = today.getFullYear() - birthdate.getFullYear();
+  const hasHadBirthday =
+    today.getMonth() > birthdate.getMonth() ||
+    (today.getMonth() === birthdate.getMonth() && today.getDate() >= birthdate.getDate());
+
+  return hasHadBirthday ? age : age - 1;
+};
+
+const validateName = (value) => {
+  if (!value.trim()) {
+    return "Please enter your full name.";
+  }
+
+  if (value.trim().length < 3) {
+    return "Your name must be at least 3 characters.";
+  }
+
+  return "";
+};
+
+const validatePhone = (value) =>
+  !value.trim() || phonePattern.test(value.trim()) ? "" : "Please enter a valid phone number.";
+
+const validateBirthdate = (value) => {
+  if (!value) {
+    return "Please enter your birthdate.";
+  }
+
+  const birthdate = parseDate(value);
+
+  if (birthdate > new Date()) {
+    return "Birthdate cannot be in the future.";
+  }
+
+  if (getAge(birthdate) < minimumAge) {
+    return `You must be at least ${minimumAge} years old to register.`;
+  }
+
+  return "";
+};
+
+const registerForm = document.getElementById("register-form");
+
+if (registerForm) {
+  const registerName = document.getElementById("register-name");
+  const registerEmail = document.getElementById("register-email");
+  const registerPhone = document.getElementById("register-phone");
+  const registerBirthdate = document.getElementById("register-birthdate");
+  const registerFamily = document.getElementById("register-family");
+  const genderInput = registerForm.querySelector('input[name="gender"]');
+
+  handleSubmit(registerForm, () => {
+    const results = [
+      checkField(registerName, validateName),
+      checkField(registerEmail, validateEmail),
+      checkField(registerPhone, validatePhone),
+      checkField(registerBirthdate, validateBirthdate),
+      checkField(genderInput, () =>
+        registerForm.querySelector('input[name="gender"]:checked') ? "" : "Please select an option.",
+      ),
+      checkField(registerFamily, (value) => (value ? "" : "Please choose a scent family.")),
+    ];
+
+    return results.every(Boolean);
+  });
+}
