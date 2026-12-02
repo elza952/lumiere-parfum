@@ -50,3 +50,12 @@
   outline: 2px solid var(--color-gold);
   outline-offset: 2px;
 }
+
+.collection-products__count {
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+}
