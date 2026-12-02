@@ -59,3 +59,64 @@
   text-transform: uppercase;
   color: var(--color-gray);
 }
+
+.notes-guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius);
+}
+
+.notes-guide__title {
+  font-size: 1.75rem;
+}
+
+.notes-guide__intro {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--color-gray);
+}
+
+.notes-guide__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.notes-guide__subtitle {
+  font-size: var(--fs-md);
+  color: var(--color-plum);
+}
+
+.notes-guide__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.notes-guide__item dt {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.notes-guide__item dd {
+  font-size: var(--fs-sm);
+  color: var(--color-gray);
+}
+
+.notes-guide__tip {
+  margin: 0;
+  padding: var(--space-sm);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  background-color: var(--color-ivory);
+  border-left: 3px solid var(--color-gold);
+}
