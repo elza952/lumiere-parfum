@@ -136,14 +136,112 @@
       <section class="section values" aria-labelledby="values-title">
         <div class="container">
           <h2 id="values-title" class="section__title">Our Values</h2>
-          <p>Craftsmanship, honest ingredients and respect for nature.</p>
+          <p class="section__intro">Craftsmanship, honest ingredients and respect for nature.</p>
+
+          <div class="values__list">
+            <article class="value">
+              <span class="value__number">01</span>
+              <h3 class="value__title">Craftsmanship</h3>
+              <p class="value__text">
+                Every formula is composed by hand and refined over months before it reaches a
+                bottle.
+              </p>
+            </article>
+            <article class="value">
+              <span class="value__number">02</span>
+              <h3 class="value__title">Honest Ingredients</h3>
+              <p class="value__text">
+                We choose natural essences from trusted growers and list every note we use.
+              </p>
+            </article>
+            <article class="value">
+              <span class="value__number">03</span>
+              <h3 class="value__title">Respect for Nature</h3>
+              <p class="value__text">
+                Refillable bottles, recycled packaging and fields harvested with care.
+              </p>
+            </article>
+            <article class="value">
+              <span class="value__number">04</span>
+              <h3 class="value__title">Timeless Design</h3>
+              <p class="value__text">
+                Scents and bottles made to be kept for years, not replaced every season.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="container">
           <h2 id="contact-title" class="section__title">Contact Us</h2>
-          <p>Questions about a fragrance? Send us a message.</p>
+          <p class="section__intro">Questions about a fragrance? Send us a message.</p>
+
+          <div class="contact__inner">
+            <aside class="contact__info" aria-labelledby="atelier-title">
+              <h3 id="atelier-title" class="contact__title">Visit the Atelier</h3>
+              <address class="contact__details">
+                <span>12 Rue du Parfum, Paris</span>
+                <a href="mailto:hello@lumiere.example" class="contact__link">hello@lumiere.example</a>
+                <a href="tel:+33100000000" class="contact__link">+33 1 00 00 00 00</a>
+              </address>
+              <h3 class="contact__title">Opening Hours</h3>
+              <p class="contact__hours">Monday to Saturday<br />10:00 – 19:00</p>
+            </aside>
+
+            <form class="form contact__form" id="contact-form" action="#" method="post">
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="contact-name" class="form__label">Name</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    class="form__input"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="form__group">
+                  <label for="contact-email" class="form__label">Email</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    class="form__input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form__group">
+                <label for="contact-subject" class="form__label">Subject</label>
+                <select id="contact-subject" name="subject" class="form__select" required>
+                  <option value="" disabled selected>Choose a subject</option>
+                  <option value="product">Fragrance question</option>
+                  <option value="order">Order and delivery</option>
+                  <option value="account">Account and password help</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+
+              <div class="form__group">
+                <label for="contact-message" class="form__label">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  class="form__textarea"
+                  placeholder="How can we help?"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div>
         </div>
       </section>
     </main>
