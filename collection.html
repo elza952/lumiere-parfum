@@ -9,6 +9,7 @@
     />
     <title>Lumière Parfum | Collection</title>
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/collection.css" />
   </head>
   <body>
     <header class="site-header">
@@ -29,8 +30,39 @@
     <main>
       <section class="section collection-intro" aria-labelledby="collection-title">
         <div class="container">
+          <p class="collection-intro__eyebrow">Eight signature scents</p>
           <h1 id="collection-title" class="section__title">The Collection</h1>
-          <p>Discover every Lumière fragrance, from soft florals to deep orientals.</p>
+          <p class="section__intro">
+            Discover every Lumière fragrance, from soft florals to deep orientals.
+          </p>
+
+          <div class="filter" role="group" aria-label="Filter perfumes by scent family">
+            <button
+              type="button"
+              class="filter__button filter__button--active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button type="button" class="filter__button" data-filter="floral" aria-pressed="false">
+              Floral
+            </button>
+            <button type="button" class="filter__button" data-filter="woody" aria-pressed="false">
+              Woody
+            </button>
+            <button
+              type="button"
+              class="filter__button"
+              data-filter="oriental"
+              aria-pressed="false"
+            >
+              Oriental
+            </button>
+            <button type="button" class="filter__button" data-filter="fresh" aria-pressed="false">
+              Fresh
+            </button>
+          </div>
         </div>
       </section>
 
