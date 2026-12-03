@@ -120,3 +120,7 @@
   background-color: var(--color-ivory);
   border-left: 3px solid var(--color-gold);
 }
+
+.card[hidden] {
+  display: none;
+}
