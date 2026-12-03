@@ -1,14 +1,17 @@
 const passwordToggles = document.querySelectorAll(".password-toggle");
 
-passwordToggles.forEach((toggle) => {
+const setPasswordVisibility = (toggle, isVisible) => {
   const input = document.getElementById(toggle.getAttribute("aria-controls"));
+  input.type = isVisible ? "text" : "password";
+  toggle.textContent = isVisible ? "Hide" : "Show";
+  toggle.setAttribute("aria-pressed", String(isVisible));
+  return input;
+};
 
+passwordToggles.forEach((toggle) => {
   toggle.addEventListener("click", () => {
-    const isHidden = input.type === "password";
-    input.type = isHidden ? "text" : "password";
-    toggle.textContent = isHidden ? "Hide" : "Show";
-    toggle.setAttribute("aria-pressed", String(isHidden));
-    input.focus();
+    const isVisible = toggle.getAttribute("aria-pressed") === "true";
+    setPasswordVisibility(toggle, !isVisible).focus();
   });
 });
 
@@ -57,11 +60,17 @@ const validateEmail = (value) => {
   return "";
 };
 
-const handleSubmit = (form, validate) => {
+const handleSubmit = (form, validate, onSuccess) => {
   form.addEventListener("submit", (event) => {
     if (!validate()) {
       event.preventDefault();
       form.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
+
+    if (onSuccess) {
+      event.preventDefault();
+      onSuccess();
     }
   });
 
@@ -167,6 +176,24 @@ if (registerForm) {
   const registerPassword = document.getElementById("register-password");
   const registerConfirm = document.getElementById("register-confirm");
   const registerTerms = document.getElementById("register-terms");
+  const registerSuccess = document.getElementById("register-success");
+
+  const showRegisterSuccess = () => {
+    const firstName = registerName.value.trim().split(" ")[0];
+    registerSuccess.textContent = `Welcome to Lumière, ${firstName}! Your account has been created.`;
+    registerSuccess.hidden = false;
+
+    registerForm.reset();
+    registerForm
+      .querySelectorAll(".password-toggle")
+      .forEach((toggle) => setPasswordVisibility(toggle, false));
+
+    registerSuccess.focus();
+  };
+
+  registerForm.addEventListener("input", () => {
+    registerSuccess.hidden = true;
+  });
 
   const validateConfirm = (value) => {
     if (!value) {
@@ -176,7 +203,7 @@ if (registerForm) {
     return value === registerPassword.value ? "" : "Passwords do not match.";
   };
 
-  handleSubmit(registerForm, () => {
+  const validateRegister = () => {
     const results = [
       checkField(registerName, validateName),
       checkField(registerEmail, validateEmail),
@@ -194,5 +221,7 @@ if (registerForm) {
     ];
 
     return results.every(Boolean);
-  });
+  };
+
+  handleSubmit(registerForm, validateRegister, showRegisterSuccess);
 }

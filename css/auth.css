@@ -243,3 +243,18 @@
   outline: 2px solid var(--color-gold);
   outline-offset: 1px;
 }
+
+.form__success {
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  background-color: rgba(201, 169, 110, 0.15);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius);
+}
+
+.form__success:focus {
+  outline: none;
+}
