@@ -51,6 +51,26 @@
   outline-offset: 2px;
 }
 
+.collection-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+
+.collection-products {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.collection-products > h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.collection-products .card {
+  flex: 0 1 calc((100% - 2 * var(--space-md)) / 3);
+}
+
 .collection-products__count {
   margin-bottom: var(--space-md);
   font-size: var(--fs-sm);
@@ -61,7 +81,10 @@
 }
 
 .notes-guide {
+  position: sticky;
+  top: calc(72px + var(--space-md));
   display: flex;
+  flex: 0 0 300px;
   flex-direction: column;
   gap: var(--space-md);
   padding: var(--space-lg) var(--space-md);
