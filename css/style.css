@@ -487,3 +487,23 @@ button {
 .card:hover .card__image {
   transform: scale(1.04);
 }
+
+.skip-link {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 200;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  color: var(--color-ink);
+  transform: translateY(0);
+}
