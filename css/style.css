@@ -591,6 +591,10 @@ button {
   .nav__link::after {
     display: none;
   }
+
+  .site-footer__col:first-child {
+    flex-basis: 100%;
+  }
 }
 
 @media (max-width: 600px) {
@@ -607,5 +611,27 @@ button {
 
   .logo {
     font-size: var(--fs-lead);
+  }
+
+  .site-footer__inner {
+    gap: var(--space-md);
+  }
+
+  .site-footer__col {
+    flex-basis: 40%;
+  }
+
+  .site-footer__col:last-child {
+    flex-basis: 100%;
+  }
+
+  .form__row {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .btn,
+  .btn-outline {
+    padding: var(--space-sm) var(--space-md);
   }
 }
