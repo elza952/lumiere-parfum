@@ -19,7 +19,18 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="index.html" class="logo">Lumière Parfum</a>
-        <nav class="nav" aria-label="Main navigation">
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="main-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+        <nav class="nav" id="main-nav" aria-label="Main navigation">
           <ul class="nav__list">
             <li><a href="index.html" class="nav__link">Home</a></li>
             <li><a href="collection.html" class="nav__link">Collection</a></li>
