@@ -178,3 +178,54 @@
 .contact__form .btn {
   align-self: flex-start;
 }
+
+@media (max-width: 992px) {
+  .story {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-lg);
+  }
+
+  .story__content,
+  .story__image {
+    flex: none;
+  }
+
+  .story__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .contact__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-lg);
+  }
+
+  .contact__info,
+  .contact__form {
+    flex: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .story__quote {
+    font-size: var(--fs-md);
+  }
+
+  .story__timeline {
+    gap: var(--space-md);
+  }
+
+  .value {
+    padding: var(--space-md) 0;
+  }
+
+  .contact__info {
+    padding: var(--space-md);
+  }
+
+  .contact__form .btn {
+    align-self: stretch;
+  }
+}
