@@ -258,3 +258,49 @@
 .form__success:focus {
   outline: none;
 }
+
+@media (max-width: 992px) {
+  .auth {
+    padding: var(--space-lg) 0;
+  }
+
+  .auth__panel {
+    flex-direction: column;
+    max-width: 600px;
+  }
+
+  .auth__visual {
+    flex: none;
+    min-height: 240px;
+  }
+
+  .auth__card {
+    flex: none;
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 600px) {
+  .auth {
+    padding: var(--space-md) 0;
+  }
+
+  .auth__visual {
+    min-height: 160px;
+  }
+
+  .auth__quote {
+    right: var(--space-md);
+    bottom: var(--space-md);
+    left: var(--space-md);
+    font-size: var(--fs-md);
+  }
+
+  .auth__card {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .form__options {
+    flex-wrap: wrap;
+  }
+}
