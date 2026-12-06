@@ -98,3 +98,32 @@ Every page shares the same header, navigation menu and footer.
 | -------- | ------------------------------------------------------ | -------------------------------------------------------------------- |
 | Person A | [@elza952](https://github.com/elza952)                 | Project setup, shared header/footer, Home, slider, Collection        |
 | Person B | [@medinarexheppi](https://github.com/medinarexheppi)   | Login, Register, form validation, show/hide password, About, buttons |
+
+## How to run
+
+1. Clone the repository:
+   ```
+   git clone https://github.com/elza952/lumiere-parfum.git
+   ```
+2. Open the `lumiere-parfum` folder in VS Code.
+3. Install the **Live Server** extension, right-click `index.html` and choose **Open with Live Server**. The site opens at `http://127.0.0.1:5500`.
+4. Use the navigation menu to move between the 5 pages.
+
+No build step or installation is needed. An internet connection is only used to load the Google Fonts; without it the site falls back to Georgia and Arial.
+
+Code is formatted with the **Prettier** extension. Format on save is already enabled in `.vscode/settings.json`.
+
+## Requirements checklist
+
+| #   | Requirement                                                    | Where it is met                                                                                                                       | Done |
+| --- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1   | At least 5 linked pages with the same nav menu                 | `index`, `collection`, `about`, `login`, `register`; identical header, nav and footer on every page                                   | ✅   |
+| 2   | Semantic HTML                                                  | `header`, `nav`, `main`, `section`, `article`, `aside` and `footer` on every page (Home has no `aside`)                               | ✅   |
+| 3   | Login and Register with varied input types                     | text, email, tel, date, password, radio, select and checkbox in `login.html` and `register.html`                                      | ✅   |
+| 4   | Show/hide password in JavaScript                               | `js/auth.js`, on all 3 password fields                                                                                                | ✅   |
+| 5   | Consistent design with CSS variables                           | Colours, fonts, font sizes, spacing, radius and shadow in `:root` in `css/style.css`; shared `.btn` and `.btn-outline`                | ✅   |
+| 6   | Layout with Flexbox                                            | All layout uses Flexbox; no floats, CSS grid or tables are used for layout                                                            | ✅   |
+| 7   | Responsive design (992px and 600px)                            | `@media (max-width: 992px)` and `@media (max-width: 600px)` in every CSS file; hamburger menu in `js/main.js`                         | ✅   |
+| 8   | Slider with at least 3 slides, prev/next, dots and autoplay    | Home hero slider, `js/slider.js`                                                                                                      | ✅   |
+| 9   | Separate HTML/CSS/JS files, readable and formatted             | `css/` and `js/` folders, one shared file plus one file per page; Prettier config in `.prettierrc`                                    | ✅   |
+| 10  | Git: public repo, regular commits, equal work, own accounts    | Both members commit from their own accounts across all 10 days; see the commit history                                                | ✅   |
