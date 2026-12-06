@@ -60,6 +60,38 @@ All colors, fonts and spacing are defined as CSS variables in `css/style.css` an
 
 Every page shares the same header, navigation menu and footer.
 
+## Features
+
+### Shared
+
+- Sticky header with the same navigation on every page; the current page is highlighted by `main.js`.
+- Hamburger menu at 992px and below, which closes on link click, on Esc and when the window grows back to desktop width.
+- Skip-to-content link for keyboard users.
+- Responsive layouts for desktop, tablet (992px and below) and mobile (600px and below), built with Flexbox and media queries.
+- One design system: colours, fonts, spacing and buttons all come from CSS variables in `css/style.css`.
+
+### Home (`index.html`)
+
+- Hero slider with 3 slides, prev/next arrows, dot navigation and 5-second autoplay (`slider.js`).
+- Autoplay pauses on hover and keyboard focus, and is turned off for visitors who prefer reduced motion.
+- Featured perfume cards and a brand teaser with key numbers.
+
+### Collection (`collection.html`)
+
+- 8 perfume cards with a filter by scent family: floral, woody, oriental and fresh (`collection.js`).
+- A live count of visible perfumes, announced to screen readers.
+- Sticky fragrance notes guide in an `aside`, explaining the note pyramid and the 4 families.
+
+### About (`about.html`)
+
+- Brand story with a timeline, perfumer cards, values and a contact form.
+
+### Login and Register (`login.html`, `register.html`)
+
+- Show/hide password buttons on every password field (`auth.js`).
+- Inline validation with messages under each field: required fields, email format, phone format, minimum age, password strength, matching passwords and accepted terms.
+- A welcome message after a valid registration, after which the form is cleared.
+
 ## Team
 
 | Member   | GitHub                                                 | Responsibilities                                                     |
