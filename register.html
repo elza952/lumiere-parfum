@@ -56,11 +56,19 @@
 
             <article class="auth__card">
               <h1 id="register-title" class="auth__title">Create an Account</h1>
-              <p class="auth__subtitle">Join Lumière Parfum for early access to new collections.</p>
+              <p class="auth__subtitle">
+                Join Lumière Parfum for early access to new collections.
+              </p>
 
               <p class="form__success" id="register-success" role="status" tabindex="-1" hidden></p>
 
-              <form class="form form--compact" id="register-form" action="#" method="post" novalidate>
+              <form
+                class="form form--compact"
+                id="register-form"
+                action="#"
+                method="post"
+                novalidate
+              >
                 <div class="form__group">
                   <label for="register-name" class="form__label">Full name</label>
                   <input
@@ -177,7 +185,13 @@
                   <legend class="form__label">Gender</legend>
                   <div class="form__options-list">
                     <label class="form__check">
-                      <input type="radio" name="gender" value="female" class="form__radio" required />
+                      <input
+                        type="radio"
+                        name="gender"
+                        value="female"
+                        class="form__radio"
+                        required
+                      />
                       Female
                     </label>
                     <label class="form__check">
@@ -206,7 +220,13 @@
 
                 <div class="form__group">
                   <label class="form__check">
-                    <input type="checkbox" id="register-terms" name="terms" class="form__checkbox" required />
+                    <input
+                      type="checkbox"
+                      id="register-terms"
+                      name="terms"
+                      class="form__checkbox"
+                      required
+                    />
                     I agree to the Terms of Service and Privacy Policy
                   </label>
                   <span class="form__error" id="register-terms-error"></span>
@@ -254,7 +274,9 @@
           <h2 class="site-footer__title">Contact</h2>
           <address class="site-footer__address">
             <span>12 Rue du Parfum, Paris</span>
-            <a href="mailto:hello@lumiere.example" class="site-footer__link">hello@lumiere.example</a>
+            <a href="mailto:hello@lumiere.example" class="site-footer__link">
+              hello@lumiere.example
+            </a>
             <a href="tel:+33100000000" class="site-footer__link">+33 1 00 00 00 00</a>
           </address>
         </section>

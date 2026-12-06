@@ -164,12 +164,6 @@
   border-color: var(--color-gold);
 }
 
-.form__checkbox:focus-visible,
-.form__radio:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 2px;
-}
-
 .form__group > .form__check .form__checkbox {
   margin-top: 0.1rem;
 }
@@ -237,11 +231,6 @@
 .password-toggle:hover {
   color: var(--color-ink);
   background-color: var(--color-ivory);
-}
-
-.password-toggle:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 1px;
 }
 
 .form__success {
