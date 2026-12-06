@@ -17,11 +17,21 @@ passwordToggles.forEach((toggle) => {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const linkError = (input, error) => {
+  const ids = (input.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+
+  if (!ids.includes(error.id)) {
+    input.setAttribute("aria-describedby", [...ids, error.id].join(" "));
+  }
+};
+
 const setError = (input, message) => {
   const group = input.closest(".form__group");
+  const error = group.querySelector(".form__error");
   group.classList.add("form__group--error");
-  group.querySelector(".form__error").textContent = message;
+  error.textContent = message;
   input.setAttribute("aria-invalid", "true");
+  linkError(input, error);
 };
 
 const clearError = (input) => {

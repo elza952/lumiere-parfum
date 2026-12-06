@@ -78,7 +78,12 @@
   background-color: var(--color-white);
 }
 
+.perfumers .card-grid {
+  justify-content: center;
+}
+
 .perfumers .card {
+  flex: 0 1 calc((100% - 2 * var(--space-md)) / 3);
   background-color: var(--color-ivory);
 }
 
@@ -101,7 +106,7 @@
 .value {
   display: flex;
   flex-direction: column;
-  flex: 1 1 220px;
+  flex: 0 1 calc((100% - 3 * var(--space-md)) / 4);
   gap: var(--space-xs);
   padding: var(--space-lg) var(--space-md);
   border-top: 2px solid var(--color-gold);
@@ -206,6 +211,11 @@
   .contact__form {
     flex: none;
   }
+
+  .perfumers .card,
+  .value {
+    flex-basis: calc((100% - var(--space-md)) / 2);
+  }
 }
 
 @media (max-width: 600px) {
@@ -215,6 +225,11 @@
 
   .story__timeline {
     gap: var(--space-md);
+  }
+
+  .perfumers .card,
+  .value {
+    flex-basis: 100%;
   }
 
   .value {
