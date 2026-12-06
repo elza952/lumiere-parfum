@@ -86,6 +86,8 @@
   display: flex;
   flex: 0 0 300px;
   flex-direction: column;
+  max-height: calc(100vh - 72px - 2 * var(--space-md));
+  overflow-y: auto;
   gap: var(--space-md);
   padding: var(--space-lg) var(--space-md);
   background-color: var(--color-white);
@@ -161,6 +163,8 @@
   .notes-guide {
     position: static;
     flex: none;
+    max-height: none;
+    overflow-y: visible;
   }
 }
 

@@ -241,6 +241,10 @@
   color: var(--color-gold);
 }
 
+.featured .card {
+  flex: 0 1 calc((100% - 3 * var(--space-md)) / 4);
+}
+
 .featured__cta {
   display: flex;
   justify-content: center;
@@ -273,6 +277,10 @@
 
   .brand__content {
     flex: none;
+  }
+
+  .featured .card {
+    flex-basis: calc((100% - var(--space-md)) / 2);
   }
 }
 
@@ -322,6 +330,10 @@
 
   .brand__stat-number {
     font-size: var(--fs-lg);
+  }
+
+  .featured .card {
+    flex-basis: 100%;
   }
 
   .featured__cta .btn {

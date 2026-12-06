@@ -31,3 +31,11 @@ document.addEventListener("keydown", (event) => {
     navToggle.focus();
   }
 });
+
+const desktopQuery = window.matchMedia("(min-width: 993px)");
+
+desktopQuery.addEventListener("change", (event) => {
+  if (event.matches) {
+    setNavOpen(false);
+  }
+});
